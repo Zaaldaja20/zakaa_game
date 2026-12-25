@@ -4,56 +4,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8051a6">
 <title>ZAKAA | ذكاء</title>
+
 <style>
-:root{--accent:#8051a6;--soft:#eee5fa;--bg1:#eee5ff;--bg2:#d9c6f5}
+:root{
+ --accent:#8051a6;
+ --soft:#eee5fa;
+ --bg1:#eee5ff;
+ --bg2:#d9c6f5;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:15px 10px;min-height:100vh;font-family:Arial,sans-serif;text-align:center;background:linear-gradient(140deg,var(--bg1),var(--bg2));color:#38264d}
-.game{max-width:460px;margin:10px auto;padding:22px 16px;background:white;border-radius:25px;box-shadow:0 12px 35px #56347a25}
+body{
+ margin:0;padding:15px 10px;min-height:100vh;
+ font-family:Arial,sans-serif;text-align:center;
+ background:linear-gradient(140deg,var(--bg1),var(--bg2));
+ color:#38264d;transition:.3s;
+}
+.game{
+ max-width:460px;margin:10px auto;padding:22px 16px;
+ background:white;border-radius:25px;
+ box-shadow:0 12px 35px #56347a25;
+}
 .logo{font-size:40px;font-weight:bold;color:var(--accent);margin:5px}
 .sub{color:#987eac;margin-top:0}
-button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:13px;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
+button{
+ width:100%;padding:13px;margin:6px 0;border:0;
+ border-radius:13px;font-size:15px;font-weight:bold;
+ cursor:pointer;transition:.2s;
+}
 button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed}
 .main{background:var(--accent);color:white}
 .secondary,.language{background:var(--soft);color:#69458b}
 .easy{background:#e0f5e6;color:#267642}
 .medium{background:#fff0ce;color:#956300}
 .hard{background:#ffe0e0;color:#a33333}
 .answer{background:#f4effa;color:#49345d;border:2px solid transparent}
-.answer:disabled{opacity:.9}
 .answer.correct{background:#dff5e5;border-color:#4caf70}
 .answer.wrong{background:#ffe0e0;border-color:#d76a6a}
 .hidden{display:none!important}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
 .stat{background:#f6f1fb;border-radius:14px;padding:12px 4px}
 .stat strong{display:block;color:var(--accent);font-size:23px;margin-top:5px}
-.profile,.best-box,.panel{background:#faf7ff;border:1px solid #eadcf8;border-radius:17px;padding:13px;margin:14px 0}
-.avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid #d9c6f5;background:#eee5fa;margin:5px auto 8px;display:block}
+.profile,.best-box,.panel{
+ background:#faf7ff;border:1px solid #eadcf8;
+ border-radius:17px;padding:13px;margin:14px 0;
+}
+.avatar{
+ width:100px;height:100px;border-radius:50%;
+ object-fit:cover;border:4px solid #d9c6f5;
+ background:#eee5fa;margin:5px auto 8px;display:block;
+}
 .profile-name{font-size:20px;font-weight:bold;color:var(--accent);margin:8px}
-.profile-input{width:100%;padding:12px;border:1px solid #d9c6f5;border-radius:12px;font-size:16px;text-align:center;margin:6px 0}
-.photo-label{display:block;background:#eee5fa;color:#69458b;padding:12px;border-radius:12px;font-weight:bold;margin:7px 0}
+.profile-input{
+ width:100%;padding:12px;border:1px solid #d9c6f5;
+ border-radius:12px;font-size:16px;text-align:center;margin:6px 0;
+}
+.photo-label{
+ display:block;background:#eee5fa;color:#69458b;
+ padding:12px;border-radius:12px;font-weight:bold;margin:7px 0;
+}
 #photoInput{display:none}
-.avatar-options{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:10px 0}
-.avatar-choice{width:48px;height:48px;padding:4px;margin:0;background:#eee5fa;font-size:25px;border:2px solid transparent}
+.avatar-options{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:7px;margin:10px 0;
+}
+.avatar-choice{
+ width:48px;height:48px;padding:4px;margin:0;
+ background:#eee5fa;font-size:25px;
+ border:2px solid transparent;
+}
 .avatar-choice.selected{border-color:var(--accent);background:#e0d0f5}
 .profile-actions{display:flex;gap:7px}
 .profile-actions button{flex:1}
-.best-row{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid #eee5f6}
+.best-row{
+ display:flex;justify-content:space-between;
+ padding:8px 2px;border-bottom:1px solid #eee5f6;
+}
 .best-row:last-child{border:0}
-.progress-bg{height:10px;background:#eee5fa;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-bg{
+ height:10px;background:#eee5fa;border-radius:20px;
+ overflow:hidden;margin:12px 0;
+}
 #progressBar{height:100%;width:0;background:var(--accent);transition:.3s}
 #question{line-height:1.7;min-height:65px}
 #feedback{min-height:28px;font-weight:bold}
 .result-icon{font-size:55px}
 .small{font-size:12px;color:#987eac}
-.achievement{display:flex;align-items:center;gap:12px;text-align:start;background:#f6f1fb;border-radius:14px;padding:12px;margin:8px 0}
+.achievement{
+ display:flex;align-items:center;gap:12px;text-align:start;
+ background:#f6f1fb;border-radius:14px;padding:12px;margin:8px 0;
+}
 .achievement.locked{opacity:.48;filter:grayscale(1)}
 .achievement-icon{font-size:30px;min-width:40px;text-align:center}
 .achievement strong{display:block;color:#69458b;margin-bottom:4px}
-.achievement p{margin:0;font-size:12px;color:#987eac}
+.achievement p{margin:4px 0;font-size:12px;color:#987eac}
 .achievement-count{color:var(--accent);font-weight:bold;margin:10px}
-.coin-box{background:#fff5d8;color:#8a6500;padding:12px;border-radius:14px;font-weight:bold;margin:12px 0;font-size:18px}
-.shop-item{background:#faf7ff;border:1px solid #eadcf8;border-radius:15px;padding:13px;margin:10px 0}
+.coin-box{
+ background:#fff5d8;color:#8a6500;padding:12px;
+ border-radius:14px;font-weight:bold;margin:12px 0;font-size:18px;
+}
+.shop-item{
+ background:#faf7ff;border:1px solid #eadcf8;
+ border-radius:15px;padding:13px;margin:10px 0;
+}
 .theme-preview{height:55px;border-radius:12px;margin-bottom:8px}
 .shop-item strong{display:block;margin:5px}
 .shop-item p{font-size:12px;color:#987eac;margin:5px}
@@ -61,102 +116,114 @@ button:active{transform:scale(.98)}
 .footer{margin-top:20px;font-size:12px;color:#a18caf}
 </style>
 </head>
+
 <body>
 <div class="game">
+
 <div class="logo">🧠 ZAKAA</div>
 <p class="sub">ذكاء | Brain Challenge</p>
+
 <button class="language" onclick="changeLanguage()">🌐 العربية / English</button>
 <button class="secondary" id="soundButton" onclick="toggleSound()">🔊 الصوت: تشغيل</button>
 
 <!-- الرئيسية -->
 <div id="home">
-<div class="profile">
-<img id="avatar" class="avatar" src="https://placehold.co/150x150/e9ddf7/8051a6?text=Z" alt="Avatar">
-<div class="profile-name" id="displayName">لاعب ZAKAA</div>
-<div id="profileEditor" class="hidden">
-<input id="nameInput" class="profile-input" maxlength="20" placeholder="اسم اللاعب">
-<p class="small" id="avatarTitle">اختاري صورة رمزية</p>
-<div class="avatar-options" id="avatarOptions"></div>
-<label class="photo-label" for="photoInput" id="photoLabel">📷 اختاري صورة من الهاتف</label>
-<input id="photoInput" type="file" accept="image/*">
-<p class="small" id="photoStatus"></p>
-<div class="profile-actions">
-<button class="main" onclick="saveProfile()" id="saveProfileButton">حفظ</button>
-<button class="secondary" onclick="cancelProfile()" id="cancelProfileButton">إلغاء</button>
-</div>
-</div>
-<button class="secondary" id="editProfileButton" onclick="editProfile()">✏️ تعديل الملف الشخصي</button>
-</div>
 
-<div class="coin-box">🪙 <span id="homeCoins">0</span> <span id="coinLabel">عملة</span></div>
-<h2 id="welcome">أهلًا بك في عالم الذكاء!</h2>
-<p id="choose">اختاري مستوى التحدي وابدئي اللعب</p>
-<div class="stats">
-<div class="stat"><span id="gamesLabel">مرات اللعب</span><strong id="gamesCount">0</strong></div>
-<div class="stat"><span id="bestLabel">أفضل نتيجة</span><strong id="overallBest">0</strong></div>
-<div class="stat"><span id="totalLabel">مجموع النقاط</span><strong id="totalPoints">0</strong></div>
-<div class="stat"><span id="completedLabel">تحديات مكتملة</span><strong id="completedCount">0</strong></div>
-</div>
-<h3 id="chooseLevel">اختاري المستوى</h3>
-<button class="easy" onclick="startGame('easy')" id="easyButton">🟢 سهل</button>
-<button class="medium" onclick="startGame('medium')" id="mediumButton">🟡 متوسط</button>
-<button class="hard" onclick="startGame('hard')" id="hardButton">🔴 صعب</button>
-<button class="main" onclick="openAchievements()" id="achievementButton">🏅 إنجازاتي</button>
-<button class="main" onclick="openShop()" id="shopButton">🛍️ متجر ZAKAA</button>
-<div class="best-box">
-<h3 id="recordsTitle">🏆 سجلاتك</h3>
-<div class="best-row"><span id="easyRecord">السهل</span><strong id="bestEasy">0 / 50</strong></div>
-<div class="best-row"><span id="mediumRecord">المتوسط</span><strong id="bestMedium">0 / 50</strong></div>
-<div class="best-row"><span id="hardRecord">الصعب</span><strong id="bestHard">0 / 50</strong></div>
-</div>
+ <div class="profile">
+  <img id="avatar" class="avatar" src="" alt="Avatar">
+  <div class="profile-name" id="displayName">لاعب ZAKAA</div>
+
+  <div id="profileEditor" class="hidden">
+   <input id="nameInput" class="profile-input" maxlength="20" placeholder="اسم اللاعب">
+   <p class="small" id="avatarTitle">اختاري صورة رمزية</p>
+   <div class="avatar-options" id="avatarOptions"></div>
+   <label class="photo-label" for="photoInput" id="photoLabel">📷 اختاري صورة من الهاتف</label>
+   <input id="photoInput" type="file" accept="image/*">
+   <p class="small" id="photoStatus"></p>
+   <div class="profile-actions">
+    <button class="main" onclick="saveProfile()" id="saveProfileButton">حفظ</button>
+    <button class="secondary" onclick="cancelProfile()" id="cancelProfileButton">إلغاء</button>
+   </div>
+  </div>
+
+  <button class="secondary" id="editProfileButton" onclick="editProfile()">✏️ تعديل الملف الشخصي</button>
+ </div>
+
+ <div class="coin-box">🪙 <span id="homeCoins">0</span> <span id="coinLabel">عملة</span></div>
+
+ <h2 id="welcome">أهلًا بك في عالم الذكاء!</h2>
+ <p id="choose">اختاري مستوى التحدي وابدئي اللعب</p>
+
+ <div class="stats">
+  <div class="stat"><span id="gamesLabel">مرات اللعب</span><strong id="gamesCount">0</strong></div>
+  <div class="stat"><span id="bestLabel">أفضل نتيجة</span><strong id="overallBest">0</strong></div>
+  <div class="stat"><span id="totalLabel">مجموع النقاط</span><strong id="totalPoints">0</strong></div>
+  <div class="stat"><span id="completedLabel">تحديات مكتملة</span><strong id="completedCount">0</strong></div>
+ </div>
+
+ <h3 id="chooseLevel">اختاري المستوى</h3>
+ <button class="easy" onclick="startGame('easy')" id="easyButton">🟢 سهل</button>
+ <button class="medium" onclick="startGame('medium')" id="mediumButton">🟡 متوسط</button>
+ <button class="hard" onclick="startGame('hard')" id="hardButton">🔴 صعب</button>
+ <button class="main" onclick="openAchievements()" id="achievementButton">🏅 إنجازاتي</button>
+ <button class="main" onclick="openShop()" id="shopButton">🛍️ متجر ZAKAA</button>
+
+ <div class="best-box">
+  <h3 id="recordsTitle">🏆 سجلاتك</h3>
+  <div class="best-row"><span id="easyRecord">السهل</span><strong id="bestEasy">0 / 50</strong></div>
+  <div class="best-row"><span id="mediumRecord">المتوسط</span><strong id="bestMedium">0 / 50</strong></div>
+  <div class="best-row"><span id="hardRecord">الصعب</span><strong id="bestHard">0 / 50</strong></div>
+ </div>
 </div>
 
 <!-- اللعب -->
 <div id="playing" class="hidden">
-<h3 id="level"></h3>
-<div class="progress-bg"><div id="progressBar"></div></div>
-<p id="progressText"></p>
-<p id="score"></p>
-<h2 id="question"></h2>
-<div id="answers"></div>
-<p id="feedback"></p>
-<button class="main hidden" id="next" onclick="nextQuestion()">السؤال التالي</button>
-<button class="secondary" id="exitButton" onclick="goHome()">العودة للرئيسية</button>
+ <h3 id="level"></h3>
+ <div class="progress-bg"><div id="progressBar"></div></div>
+ <p id="progressText"></p>
+ <p id="score"></p>
+ <h2 id="question"></h2>
+ <div id="answers"></div>
+ <p id="feedback"></p>
+ <button class="main hidden" id="next" onclick="nextQuestion()">السؤال التالي</button>
+ <button class="secondary" id="exitButton" onclick="goHome()">العودة للرئيسية</button>
 </div>
 
 <!-- النتيجة -->
 <div id="result" class="hidden">
-<div class="result-icon">🏆</div>
-<h2 id="finished">انتهى التحدي!</h2>
-<h1 id="finalScore">0 / 50</h1>
-<p id="message"></p>
-<p id="newRecord"></p>
-<p id="earnedCoins"></p>
-<button class="main" onclick="restart()" id="playAgain">🔄 العب مرة أخرى</button>
-<button class="secondary" onclick="goHome()" id="homeButton">العودة للرئيسية</button>
+ <div class="result-icon">🏆</div>
+ <h2 id="finished">انتهى التحدي!</h2>
+ <h1 id="finalScore">0 / 50</h1>
+ <p id="message"></p>
+ <p id="newRecord"></p>
+ <p id="earnedCoins"></p>
+ <button class="main" onclick="restart()" id="playAgain">🔄 العب مرة أخرى</button>
+ <button class="secondary" onclick="goHome()" id="homeButton">العودة للرئيسية</button>
 </div>
 
 <!-- الإنجازات -->
 <div id="achievements" class="hidden">
-<h2 id="achievementHeading">🏅 إنجازاتي</h2>
-<p id="achievementIntro">اجمعي الشارات مع كل تحدٍ!</p>
-<div class="achievement-count" id="achievementCount"></div>
-<div id="achievementList"></div>
-<button class="main" onclick="goHome()" id="achievementHome">العودة للرئيسية</button>
+ <h2 id="achievementHeading">🏅 إنجازاتي</h2>
+ <p id="achievementIntro">اجمعي الشارات مع كل تحدٍ!</p>
+ <div class="achievement-count" id="achievementCount"></div>
+ <div id="achievementList"></div>
+ <button class="main" onclick="goHome()" id="achievementHome">العودة للرئيسية</button>
 </div>
 
 <!-- المتجر -->
 <div id="shop" class="hidden">
-<h2 id="shopHeading">🛍️ متجر ZAKAA</h2>
-<div class="coin-box">🪙 <span id="shopCoins">0</span> <span id="shopCoinLabel">عملة</span></div>
-<div class="panel">
-<h3 id="dailyHeading">🎁 المكافأة اليومية</h3>
-<p id="dailyText">احصلي على 20 عملة يوميًا.</p>
-<button class="main" id="dailyButton" onclick="claimDaily()">استلام المكافأة</button>
-</div>
-<h3 id="themesHeading">🎨 الثيمات</h3>
-<div id="shopItems"></div>
-<button class="secondary" onclick="goHome()" id="shopHome">العودة للرئيسية</button>
+ <h2 id="shopHeading">🛍️ متجر ZAKAA</h2>
+ <div class="coin-box">🪙 <span id="shopCoins">0</span> <span id="shopCoinLabel">عملة</span></div>
+
+ <div class="panel">
+  <h3 id="dailyHeading">🎁 المكافأة اليومية</h3>
+  <p id="dailyText">احصلي على 20 عملة يوميًا.</p>
+  <button class="main" id="dailyButton" onclick="claimDaily()">استلام المكافأة</button>
+ </div>
+
+ <h3 id="themesHeading">🎨 الثيمات</h3>
+ <div id="shopItems"></div>
+ <button class="secondary" onclick="goHome()" id="shopHome">العودة للرئيسية</button>
 </div>
 
 <div class="footer">ZAKAA © Brain Challenge</div>
@@ -164,52 +231,55 @@ button:active{transform:scale(.98)}
 
 <script>
 const questions={
-easy:[
-{ar:"كم يساوي 5 + 3؟",en:"What is 5 + 3?",a:["6","8","9","10"],c:1},
-{ar:"ما العدد التالي: 2، 4، 6، ؟",en:"What comes next: 2, 4, 6, ?",a:["7","8","9","10"],c:1},
-{ar:"كم عدد أيام الأسبوع؟",en:"How many days are in a week?",a:["5","6","7","8"],c:2},
-{ar:"كم يساوي 10 - 4؟",en:"What is 10 - 4?",a:["4","5","6","7"],c:2},
-{ar:"ما عكس كلمة طويل؟",en:"What is the opposite of tall?",a:["قصير","واسع","كبير","سريع"],enA:["Short","Wide","Big","Fast"],c:0}
-],
-medium:[
-{ar:"إذا كان اليوم الاثنين، فما اليوم بعد 3 أيام؟",en:"If today is Monday, what day is it in 3 days?",a:["الثلاثاء","الأربعاء","الخميس","الجمعة"],enA:["Tuesday","Wednesday","Thursday","Friday"],c:2},
-{ar:"ما العدد التالي: 3، 6، 12، 24، ؟",en:"What comes next: 3, 6, 12, 24, ?",a:["30","36","48","50"],c:2},
-{ar:"لدى سارة 20 تفاحة وأعطت 7. كم بقي؟",en:"Sara has 20 apples and gives 7 away. How many remain?",a:["11","12","13","14"],c:2},
-{ar:"كم يساوي 12 × 3؟",en:"What is 12 × 3?",a:["24","30","36","42"],c:2},
-{ar:"أي عدد لا يقبل القسمة على 2؟",en:"Which number is not divisible by 2?",a:["8","12","15","20"],c:2}
-],
-hard:[
-{ar:"ما العدد التالي: 1، 1، 2، 3، 5، 8، ؟",en:"What comes next: 1, 1, 2, 3, 5, 8, ?",a:["10","11","13","15"],c:2},
-{ar:"5 عمال ينجزون 5 مهام في 5 دقائق. كم يحتاج 10 عمال لإنجاز 10 مهام بالمعدل نفسه؟",en:"5 workers complete 5 tasks in 5 minutes. How long do 10 workers need for 10 tasks at the same rate?",a:["5 دقائق","10 دقائق","15 دقيقة","20 دقيقة"],enA:["5 minutes","10 minutes","15 minutes","20 minutes"],c:0},
-{ar:"ما العدد الذي مربعه ثم أضفنا 5 أصبح 30؟",en:"Which number squared plus 5 equals 30?",a:["3","4","5","6"],c:2},
-{ar:"إذا كان نصف العدد 18، فما العدد؟",en:"If half a number is 18, what is the number?",a:["9","27","36","42"],c:2},
-{ar:"ما العدد التالي: 2، 6، 18، 54، ؟",en:"What comes next: 2, 6, 18, 54, ?",a:["108","120","162","180"],c:2}
-]
+ easy:[
+  {ar:"كم يساوي 5 + 3؟",en:"What is 5 + 3?",a:["6","8","9","10"],enA:["6","8","9","10"],c:1},
+  {ar:"ما العدد التالي: 2، 4، 6، ؟",en:"What comes next: 2, 4, 6, ?",a:["7","8","9","10"],enA:["7","8","9","10"],c:1},
+  {ar:"كم عدد أيام الأسبوع؟",en:"How many days are in a week?",a:["5","6","7","8"],enA:["5","6","7","8"],c:2},
+  {ar:"كم يساوي 10 - 4؟",en:"What is 10 - 4?",a:["4","5","6","7"],enA:["4","5","6","7"],c:2},
+  {ar:"ما عكس كلمة طويل؟",en:"What is the opposite of tall?",a:["قصير","واسع","كبير","سريع"],enA:["Short","Wide","Big","Fast"],c:0}
+ ],
+ medium:[
+  {ar:"إذا كان اليوم الاثنين، فما اليوم بعد 3 أيام؟",en:"If today is Monday, what day is it in 3 days?",a:["الثلاثاء","الأربعاء","الخميس","الجمعة"],enA:["Tuesday","Wednesday","Thursday","Friday"],c:2},
+  {ar:"ما العدد التالي: 3، 6، 12، 24، ؟",en:"What comes next: 3, 6, 12, 24, ?",a:["30","36","48","50"],enA:["30","36","48","50"],c:2},
+  {ar:"لدى سارة 20 تفاحة وأعطت 7. كم بقي؟",en:"Sara has 20 apples and gives 7 away. How many remain?",a:["11","12","13","14"],enA:["11","12","13","14"],c:2},
+  {ar:"كم يساوي 12 × 3؟",en:"What is 12 × 3?",a:["24","30","36","42"],enA:["24","30","36","42"],c:2},
+  {ar:"أي عدد لا يقبل القسمة على 2؟",en:"Which number is not divisible by 2?",a:["8","12","15","20"],enA:["8","12","15","20"],c:2}
+ ],
+ hard:[
+  {ar:"ما العدد التالي: 1، 1، 2، 3، 5، 8، ؟",en:"What comes next: 1, 1, 2, 3, 5, 8, ?",a:["10","11","13","15"],enA:["10","11","13","15"],c:2},
+  {ar:"5 عمال ينجزون 5 مهام في 5 دقائق. كم يحتاج 10 عمال لإنجاز 10 مهام بالمعدل نفسه؟",en:"5 workers complete 5 tasks in 5 minutes. How long do 10 workers need for 10 tasks at the same rate?",a:["5 دقائق","10 دقائق","15 دقيقة","20 دقيقة"],enA:["5 minutes","10 minutes","15 minutes","20 minutes"],c:0},
+  {ar:"ما العدد الذي مربعه ثم أضفنا 5 أصبح 30؟",en:"Which number squared plus 5 equals 30?",a:["3","4","5","6"],enA:["3","4","5","6"],c:2},
+  {ar:"إذا كان نصف العدد 18، فما العدد؟",en:"If half a number is 18, what is the number?",a:["9","27","36","42"],enA:["9","27","36","42"],c:2},
+  {ar:"ما العدد التالي: 2، 6، 18، 54، ؟",en:"What comes next: 2, 6, 18, 54, ?",a:["108","120","162","180"],enA:["108","120","162","180"],c:2}
+ ]
 };
 
 const avatarChoices=["🧠","🦊","🐱","🐼","🦋","🌸","⭐","👑","🐯","🐨","🐸","🦄"];
 
 const themes={
-purple:{ar:"البنفسجي",en:"Purple",price:0,bg1:"#eee5ff",bg2:"#d9c6f5",accent:"#8051a6",soft:"#eee5fa"},
-pink:{ar:"الوردي",en:"Pink",price:50,bg1:"#ffe4ef",bg2:"#f5bfd8",accent:"#c04f89",soft:"#fbe1ee"},
-blue:{ar:"الأزرق",en:"Blue",price:80,bg1:"#dff2ff",bg2:"#b9dcf5",accent:"#397cae",soft:"#e1f1fc"},
-green:{ar:"الأخضر",en:"Green",price:100,bg1:"#e0f5e6",bg2:"#bde5c8",accent:"#38865a",soft:"#e2f4e8"},
-dark:{ar:"الليلي",en:"Night",price:150,bg1:"#252238",bg2:"#514365",accent:"#a98ad4",soft:"#e8def5"}
+ purple:{ar:"البنفسجي",en:"Purple",price:0,bg1:"#eee5ff",bg2:"#d9c6f5",accent:"#8051a6",soft:"#eee5fa"},
+ pink:{ar:"الوردي",en:"Pink",price:50,bg1:"#ffe4ef",bg2:"#f5bfd8",accent:"#c04f89",soft:"#fbe1ee"},
+ blue:{ar:"الأزرق",en:"Blue",price:80,bg1:"#dff2ff",bg2:"#b9dcf5",accent:"#397cae",soft:"#e1f1fc"},
+ green:{ar:"الأخضر",en:"Green",price:100,bg1:"#e0f5e6",bg2:"#bde5c8",accent:"#38865a",soft:"#e2f4e8"},
+ dark:{ar:"الليلي",en:"Night",price:150,bg1:"#252238",bg2:"#514365",accent:"#a98ad4",soft:"#e8def5"}
 };
 
 let language="ar",current=0,score=0,answered=false,selectedAnswer=null;
 let lastAnswerCorrect=false,selectedLevel="easy",screen="home";
 let newRecord=false,resultSaved=false,coinsEarnedThisGame=0;
+
+const readNumber=(key)=>Number(localStorage.getItem(key))||0;
+
 let soundOn=localStorage.getItem("zakaaSound")!=="off";
 let bestScores={
- easy:Number(localStorage.getItem("zakaaBestEasy"))||0,
- medium:Number(localStorage.getItem("zakaaBestMedium"))||0,
- hard:Number(localStorage.getItem("zakaaBestHard"))||0
+ easy:readNumber("zakaaBestEasy"),
+ medium:readNumber("zakaaBestMedium"),
+ hard:readNumber("zakaaBestHard")
 };
-let gamesPlayed=Number(localStorage.getItem("zakaaGames"))||0;
-let totalPoints=Number(localStorage.getItem("zakaaTotalPoints"))||0;
-let completedGames=Number(localStorage.getItem("zakaaCompletedGames"))||0;
-let coins=Number(localStorage.getItem("zakaaCoins"))||0;
+let gamesPlayed=readNumber("zakaaGames");
+let totalPoints=readNumber("zakaaTotalPoints");
+let completedGames=readNumber("zakaaCompletedGames");
+let coins=readNumber("zakaaCoins");
 let ownedThemes=JSON.parse(localStorage.getItem("zakaaOwnedThemes")||'["purple"]');
 let currentTheme=localStorage.getItem("zakaaTheme")||"purple";
 let lastDaily=localStorage.getItem("zakaaDaily")||"";
@@ -219,13 +289,23 @@ let playerAvatar=localStorage.getItem("zakaaPlayerAvatar")||"🧠";
 let pendingPhoto="";
 
 const $=id=>document.getElementById(id);
-function saveCoins(){localStorage.setItem("zakaaCoins",coins)}
+
+function saveCoins(){
+ localStorage.setItem("zakaaCoins",coins);
+}
+
+function todayKey(){
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
 function showScreen(name){
  screen=name;
  ["home","playing","result","achievements","shop"].forEach(id=>{
   $(id).classList.toggle("hidden",id!==name);
  });
 }
+
 function applyTheme(){
  const t=themes[currentTheme]||themes.purple;
  document.documentElement.style.setProperty("--accent",t.accent);
@@ -233,52 +313,65 @@ function applyTheme(){
  document.documentElement.style.setProperty("--bg1",t.bg1);
  document.documentElement.style.setProperty("--bg2",t.bg2);
 }
+
 function playSound(freq){
  if(!soundOn)return;
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return;
-  const audio=new AC(),osc=audio.createOscillator(),gain=audio.createGain();
+  const audio=new AC();
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
   osc.frequency.value=freq;
   gain.gain.setValueAtTime(.07,audio.currentTime);
   gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);
-  osc.connect(gain);gain.connect(audio.destination);
-  osc.start();osc.stop(audio.currentTime+.18);
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start();
+  osc.stop(audio.currentTime+.18);
   osc.onended=()=>audio.close();
  }catch(e){}
 }
+
 function toggleSound(){
  soundOn=!soundOn;
  localStorage.setItem("zakaaSound",soundOn?"on":"off");
  updateSoundButton();
 }
+
 function updateSoundButton(){
  $("soundButton").innerText=soundOn?
- (language==="ar"?"🔊 الصوت: تشغيل":"🔊 Sound: On"):
- (language==="ar"?"🔇 الصوت: إيقاف":"🔇 Sound: Off");
+  (language==="ar"?"🔊 الصوت: تشغيل":"🔊 Sound: On"):
+  (language==="ar"?"🔇 الصوت: إيقاف":"🔇 Sound: Off");
 }
 
 /* الملف الشخصي */
+function avatarImage(emoji){
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150"><rect width="100%" height="100%" rx="75" fill="#eee5fa"/><text x="50%" y="56%" font-size="76" text-anchor="middle" dominant-baseline="middle">${emoji}</text></svg>`
+ );
+}
+
 function renderAvatarChoices(){
- const box=$("avatarOptions");box.innerHTML="";
+ const box=$("avatarOptions");
+ box.innerHTML="";
  avatarChoices.forEach(emoji=>{
   const b=document.createElement("button");
   b.className="avatar-choice"+(playerAvatar===emoji?" selected":"");
-  b.type="button";b.innerText=emoji;
+  b.type="button";
+  b.innerText=emoji;
   b.onclick=()=>{
-   playerAvatar=emoji;pendingPhoto="";
+   playerAvatar=emoji;
+   pendingPhoto="";
    $("avatar").src=avatarImage(emoji);
+   $("photoInput").value="";
    renderAvatarChoices();
    $("photoStatus").innerText=language==="ar"?"تم اختيار الرمز ✓":"Avatar selected ✓";
   };
   box.appendChild(b);
  });
 }
-function avatarImage(emoji){
- return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(
- `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150"><rect width="100%" height="100%" rx="75" fill="#eee5fa"/><text x="50%" y="56%" font-size="76" text-anchor="middle" dominant-baseline="middle">${emoji}</text></svg>`
- );
-}
+
 function updateProfile(){
  $("displayName").innerText=playerName||(language==="ar"?"لاعب ZAKAA":"ZAKAA Player");
  $("avatar").src=playerPhoto||avatarImage(playerAvatar);
@@ -289,6 +382,7 @@ function updateProfile(){
  $("cancelProfileButton").innerText=language==="ar"?"إلغاء":"Cancel";
  $("avatarTitle").innerText=language==="ar"?"اختاري صورة رمزية":"Choose an avatar";
 }
+
 function editProfile(){
  $("profileEditor").classList.remove("hidden");
  $("editProfileButton").classList.add("hidden");
@@ -296,46 +390,72 @@ function editProfile(){
  pendingPhoto=playerPhoto;
  renderAvatarChoices();
 }
+
 function cancelProfile(){
  $("profileEditor").classList.add("hidden");
  $("editProfileButton").classList.remove("hidden");
- pendingPhoto="";$("photoInput").value="";updateProfile();
+ pendingPhoto="";
+ $("photoInput").value="";
+ updateProfile();
 }
+
 $("photoInput").addEventListener("change",function(e){
- const file=e.target.files[0];if(!file)return;
+ const file=e.target.files[0];
+ if(!file)return;
+
  if(!file.type.startsWith("image/")){
-  $("photoStatus").innerText=language==="ar"?"اختاري صورة صالحة":"Choose a valid image";return;
+  $("photoStatus").innerText=language==="ar"?"اختاري صورة صالحة":"Choose a valid image";
+  return;
  }
+
  const reader=new FileReader();
  reader.onload=function(ev){
   const img=new Image();
   img.onload=function(){
    const canvas=document.createElement("canvas"),max=300;
    let w=img.width,h=img.height;
+
    if(w>h&&w>max){h=Math.round(h*max/w);w=max}
    else if(h>max){w=Math.round(w*max/h);h=max}
-   canvas.width=w;canvas.height=h;
+
+   canvas.width=w;
+   canvas.height=h;
    canvas.getContext("2d").drawImage(img,0,0,w,h);
+
    pendingPhoto=canvas.toDataURL("image/jpeg",.7);
    $("avatar").src=pendingPhoto;
    $("photoStatus").innerText=language==="ar"?"تم اختيار الصورة ✓":"Photo selected ✓";
   };
-  img.onerror=()=>{$("photoStatus").innerText="Image error"};
+  img.onerror=()=>{
+   $("photoStatus").innerText=language==="ar"?"تعذر فتح الصورة":"Image error";
+  };
   img.src=ev.target.result;
  };
  reader.readAsDataURL(file);
 });
+
 function saveProfile(){
  const name=$("nameInput").value.trim();
- if(!name){alert(language==="ar"?"اكتبي اسم اللاعب أولًا":"Enter a player name");return}
+
+ if(!name){
+  alert(language==="ar"?"اكتبي اسم اللاعب أولًا":"Enter a player name");
+  return;
+ }
+
  try{
   localStorage.setItem("zakaaPlayerName",name);
   localStorage.setItem("zakaaPlayerAvatar",playerAvatar);
-  if(pendingPhoto){
-   localStorage.setItem("zakaaPlayerPhoto",pendingPhoto);
-   playerPhoto=pendingPhoto;
+
+  playerPhoto=pendingPhoto;
+  if(playerPhoto){
+   localStorage.setItem("zakaaPlayerPhoto",playerPhoto);
+  }else{
+   localStorage.removeItem("zakaaPlayerPhoto");
   }
-  playerName=name;updateProfile();cancelProfile();
+
+  playerName=name;
+  updateProfile();
+  cancelProfile();
  }catch(e){
   alert(language==="ar"?"مساحة التخزين غير كافية. اختاري صورة أصغر.":"Storage full. Choose a smaller photo.");
  }
@@ -343,226 +463,395 @@ function saveProfile(){
 
 /* اللعبة */
 function startGame(level){
- selectedLevel=level;current=0;score=0;answered=false;
- selectedAnswer=null;lastAnswerCorrect=false;newRecord=false;
- resultSaved=false;coinsEarnedThisGame=0;
- gamesPlayed++;localStorage.setItem("zakaaGames",gamesPlayed);
- showScreen("playing");showQuestion();
+ selectedLevel=level;
+ current=0;
+ score=0;
+ answered=false;
+ selectedAnswer=null;
+ lastAnswerCorrect=false;
+ newRecord=false;
+ resultSaved=false;
+ coinsEarnedThisGame=0;
+
+ gamesPlayed++;
+ localStorage.setItem("zakaaGames",gamesPlayed);
+
+ showScreen("playing");
+ showQuestion();
 }
+
 function levelName(level){
  const names={
- easy:language==="ar"?"🟢 المستوى السهل":"🟢 Easy Level",
- medium:language==="ar"?"🟡 المستوى المتوسط":"🟡 Medium Level",
- hard:language==="ar"?"🔴 المستوى الصعب":"🔴 Hard Level"
+  easy:language==="ar"?"🟢 المستوى السهل":"🟢 Easy Level",
+  medium:language==="ar"?"🟡 المستوى المتوسط":"🟡 Medium Level",
+  hard:language==="ar"?"🔴 المستوى الصعب":"🔴 Hard Level"
  };
  return names[level];
 }
+
 function showQuestion(){
  const q=questions[selectedLevel][current];
+
  $("level").innerText=levelName(selectedLevel);
- $("progressText").innerText=language==="ar"?`السؤال ${current+1} من 5`:`Question ${current+1} of 5`;
+ $("progressText").innerText=language==="ar"?
+  `السؤال ${current+1} من 5`:`Question ${current+1} of 5`;
  $("progressBar").style.width=((current+1)/5*100)+"%";
  $("score").innerText=(language==="ar"?"النقاط: ":"Score: ")+score;
  $("question").innerText=language==="ar"?q.ar:q.en;
- const options=language==="ar"?q.a:(q.enA||q.a);
- const box=$("answers");box.innerHTML="";
+
+ const options=language==="ar"?q.a:q.enA;
+ const box=$("answers");
+ box.innerHTML="";
+
  options.forEach((option,i)=>{
   const b=document.createElement("button");
-  b.className="answer";b.innerText=option;b.disabled=answered;
+  b.className="answer";
+  b.innerText=option;
+  b.disabled=answered;
+
   if(answered&&i===q.c)b.classList.add("correct");
   if(answered&&i===selectedAnswer&&i!==q.c)b.classList.add("wrong");
-  b.onclick=()=>checkAnswer(i);box.appendChild(b);
+
+  b.onclick=()=>checkAnswer(i);
+  box.appendChild(b);
  });
+
  if(answered){
   $("feedback").innerText=lastAnswerCorrect?
    (language==="ar"?"إجابة صحيحة! 🎉 +2 عملة":"Correct! 🎉 +2 coins"):
-   (language==="ar"?"إجابة غير صحيحة!":"Incorrect!");
+   (language==="ar"?"إجابة غير صحيحة! حاول مرة أخرى في التحدي القادم.":"Incorrect! Try again in the next challenge.");
+
   $("next").classList.remove("hidden");
- }else{$("feedback").innerText="";$("next").classList.add("hidden")}
+ }else{
+  $("feedback").innerText="";
+  $("next").classList.add("hidden");
+ }
+
  $("next").innerText=current===4?
   (language==="ar"?"عرض النتيجة 🏆":"Show Result 🏆"):
   (language==="ar"?"السؤال التالي":"Next Question");
+
  $("exitButton").innerText=language==="ar"?"العودة للرئيسية":"Back to Home";
  updateSoundButton();
 }
+
 function checkAnswer(index){
  if(answered)return;
- answered=true;selectedAnswer=index;
+
+ answered=true;
+ selectedAnswer=index;
+
  const q=questions[selectedLevel][current];
  lastAnswerCorrect=index===q.c;
+
  if(lastAnswerCorrect){
-  score+=10;totalPoints+=10;coins+=2;coinsEarnedThisGame+=2;
+  score+=10;
+  totalPoints+=10;
+  coins+=2;
+  coinsEarnedThisGame+=2;
+
   localStorage.setItem("zakaaTotalPoints",totalPoints);
-  saveCoins();playSound(750);
- }else playSound(220);
+  saveCoins();
+  playSound(750);
+ }else{
+  playSound(220);
+ }
+
  showQuestion();
 }
+
 function nextQuestion(){
  current++;
- if(current>=5){finishGame();return}
- answered=false;selectedAnswer=null;lastAnswerCorrect=false;showQuestion();
+
+ if(current>=5){
+  finishGame();
+  return;
+ }
+
+ answered=false;
+ selectedAnswer=null;
+ lastAnswerCorrect=false;
+ showQuestion();
 }
+
 function finishGame(){
  if(!resultSaved){
   newRecord=score>bestScores[selectedLevel];
+
   if(newRecord){
    bestScores[selectedLevel]=score;
-   const key={easy:"zakaaBestEasy",medium:"zakaaBestMedium",hard:"zakaaBestHard"}[selectedLevel];
+   const key={
+    easy:"zakaaBestEasy",
+    medium:"zakaaBestMedium",
+    hard:"zakaaBestHard"
+   }[selectedLevel];
+
    localStorage.setItem(key,score);
   }
+
   completedGames++;
   localStorage.setItem("zakaaCompletedGames",completedGames);
   resultSaved=true;
  }
- showScreen("result");renderResult();playSound(900);
+
+ showScreen("result");
+ renderResult();
+ playSound(900);
 }
+
 function renderResult(){
  $("finished").innerText=language==="ar"?"انتهى التحدي! 🏆":"Challenge Completed! 🏆";
  $("finalScore").innerText=score+" / 50";
+
  $("message").innerText=score===50?
   (language==="ar"?"مذهل! أجبتِ عن جميع الأسئلة 🎉":"Amazing! All answers are correct 🎉"):
-  (language==="ar"?"أحسنتِ! استمري في تطوير ذكائك.":"Well done! Keep improving.");
- $("newRecord").innerText=newRecord?(language==="ar"?"🌟 رقم قياسي جديد!":"🌟 New Record!"):"";
+  (language==="ar"?"أحسنتِ! كل تحدٍ فرصة جديدة للتعلم والتطور.":"Well done! Every challenge is a new chance to learn.");
+
+ $("newRecord").innerText=newRecord?
+  (language==="ar"?"🌟 رقم قياسي جديد!":"🌟 New Record!"):"";
+
  $("earnedCoins").innerText=language==="ar"?
   `🪙 حصلتِ على ${coinsEarnedThisGame} عملة في هذا التحدي`:
   `🪙 You earned ${coinsEarnedThisGame} coins in this challenge`;
+
  $("playAgain").innerText=language==="ar"?"🔄 العب مرة أخرى":"🔄 Play Again";
  $("homeButton").innerText=language==="ar"?"العودة للرئيسية":"Back to Home";
 }
-function restart(){startGame(selectedLevel)}
-function goHome(){showScreen("home");updateHome()}
+
+function restart(){
+ startGame(selectedLevel);
+}
+
+function goHome(){
+ showScreen("home");
+ updateHome();
+}
 
 /* الإنجازات */
 function getAchievements(){
  const perfect=Object.values(bestScores).filter(x=>x===50).length;
+
  return[
   {icon:"🥉",ar:"بداية الذكاء",en:"First Challenge",descAr:"أكملي أول تحدٍ",descEn:"Complete your first challenge",ok:completedGames>=1},
   {icon:"🥈",ar:"لاعبة مثابرة",en:"Persistent Player",descAr:"أكملي 5 تحديات",descEn:"Complete 5 challenges",ok:completedGames>=5},
   {icon:"🥇",ar:"نجمة ZAKAA",en:"ZAKAA Star",descAr:"أكملي 10 تحديات",descEn:"Complete 10 challenges",ok:completedGames>=10},
   {icon:"🧠",ar:"عبقرية",en:"Genius",descAr:"احصلي على 50 نقطة في مستوى",descEn:"Get 50 points in one level",ok:perfect>=1},
   {icon:"👑",ar:"ملكة التحديات",en:"Challenge Queen",descAr:"احصلي على العلامة الكاملة في المستويات الثلاثة",descEn:"Get a perfect score in all 3 levels",ok:perfect===3},
-  {icon:"💎",ar:"جامع النقاط",en:"Point Collector",descAr:"اجمعي 100 نقطة",descEn:"Collect 100 points",ok:totalPoints>=100},
+  {icon:"💎",ar:"جامعة النقاط",en:"Point Collector",descAr:"اجمعي 100 نقطة",descEn:"Collect 100 points",ok:totalPoints>=100},
   {icon:"🔥",ar:"عاشقة التحدي",en:"Challenge Lover",descAr:"أكملي 20 تحديًا",descEn:"Complete 20 challenges",ok:completedGames>=20}
  ];
 }
-function openAchievements(){showScreen("achievements");renderAchievements()}
+
+function openAchievements(){
+ showScreen("achievements");
+ renderAchievements();
+}
+
 function renderAchievements(){
- const list=$("achievementList");list.innerHTML="";
- const items=getAchievements(),unlocked=items.filter(x=>x.ok).length;
+ const list=$("achievementList");
+ list.innerHTML="";
+
+ const items=getAchievements();
+ const unlocked=items.filter(x=>x.ok).length;
+
  $("achievementHeading").innerText=language==="ar"?"🏅 إنجازاتي":"🏅 My Achievements";
  $("achievementIntro").innerText=language==="ar"?"اجمعي الشارات مع كل تحدٍ!":"Earn badges as you play!";
- $("achievementCount").innerText=language==="ar"?`فتحتي ${unlocked} من ${items.length} إنجازات`:`${unlocked} of ${items.length} achievements unlocked`;
+ $("achievementCount").innerText=language==="ar"?
+  `فتحتي ${unlocked} من ${items.length} إنجازات`:
+  `${unlocked} of ${items.length} achievements unlocked`;
+
  items.forEach(item=>{
-  const card=document.createElement("div");card.className="achievement"+(item.ok?"":" locked");
-  const icon=document.createElement("div");icon.className="achievement-icon";icon.innerText=item.icon;
+  const card=document.createElement("div");
+  card.className="achievement"+(item.ok?"":" locked");
+
+  const icon=document.createElement("div");
+  icon.className="achievement-icon";
+  icon.innerText=item.icon;
+
   const info=document.createElement("div");
-  const title=document.createElement("strong");title.innerText=language==="ar"?item.ar:item.en;
-  const desc=document.createElement("p");desc.innerText=language==="ar"?item.descAr:item.descEn;
-  const status=document.createElement("p");status.innerText=item.ok?(language==="ar"?"مفتوح ✓":"Unlocked ✓"):(language==="ar"?"مغلق 🔒":"Locked 🔒");
-  info.append(title,desc,status);card.append(icon,info);list.appendChild(card);
+
+  const title=document.createElement("strong");
+  title.innerText=language==="ar"?item.ar:item.en;
+
+  const desc=document.createElement("p");
+  desc.innerText=language==="ar"?item.descAr:item.descEn;
+
+  const status=document.createElement("p");
+  status.innerText=item.ok?
+   (language==="ar"?"مفتوح ✓":"Unlocked ✓"):
+   (language==="ar"?"مغلق 🔒":"Locked 🔒");
+
+  info.append(title,desc,status);
+  card.append(icon,info);
+  list.appendChild(card);
  });
+
  $("achievementHome").innerText=language==="ar"?"العودة للرئيسية":"Back to Home";
 }
 
 /* المتجر */
-function openShop(){showScreen("shop");renderShop()}
+function openShop(){
+ showScreen("shop");
+ renderShop();
+}
+
 function renderShop(){
  const ar=language==="ar";
+
  $("shopHeading").innerText=ar?"🛍️ متجر ZAKAA":"🛍️ ZAKAA Store";
  $("shopCoins").innerText=coins;
  $("shopCoinLabel").innerText=ar?"عملة":"coins";
  $("dailyHeading").innerText=ar?"🎁 المكافأة اليومية":"🎁 Daily Reward";
  $("dailyText").innerText=ar?"احصلي على 20 عملة يوميًا.":"Collect 20 free coins every day.";
- const today=new Date().toLocaleDateString("en-CA");
+
+ const today=todayKey();
  const claimed=lastDaily===today;
+
  $("dailyButton").disabled=claimed;
  $("dailyButton").style.opacity=claimed?".55":"1";
  $("dailyButton").innerText=claimed?
   (ar?"تم استلام مكافأة اليوم ✓":"Today's reward claimed ✓"):
   (ar?"استلام 20 عملة":"Claim 20 coins");
+
  $("themesHeading").innerText=ar?"🎨 اختاري ثيمك":"🎨 Choose your theme";
  $("shopHome").innerText=ar?"العودة للرئيسية":"Back to Home";
- const list=$("shopItems");list.innerHTML="";
+
+ const list=$("shopItems");
+ list.innerHTML="";
+
  Object.entries(themes).forEach(([id,t])=>{
-  const owned=ownedThemes.includes(id),active=currentTheme===id;
-  const card=document.createElement("div");card.className="shop-item";
-  const preview=document.createElement("div");preview.className="theme-preview";
+  const owned=ownedThemes.includes(id);
+  const active=currentTheme===id;
+
+  const card=document.createElement("div");
+  card.className="shop-item";
+
+  const preview=document.createElement("div");
+  preview.className="theme-preview";
   preview.style.background=`linear-gradient(130deg,${t.bg1},${t.bg2})`;
-  const name=document.createElement("strong");name.innerText=ar?t.ar:t.en;
-  const price=document.createElement("p");price.innerText=t.price===0?(ar?"مجاني":"Free"):`🪙 ${t.price}`;
+
+  const name=document.createElement("strong");
+  name.innerText=ar?t.ar:t.en;
+
+  const price=document.createElement("p");
+  price.innerText=t.price===0?
+   (ar?"مجاني":"Free"):`🪙 ${t.price}`;
+
   const btn=document.createElement("button");
   btn.className=active?"secondary":"main";
-  btn.innerText=active?(ar?"الثيم الحالي ✓":"Current theme ✓"):
+  btn.innerText=active?
+   (ar?"الثيم الحالي ✓":"Current theme ✓"):
    owned?(ar?"استخدام الثيم":"Use theme"):
    (ar?"شراء الثيم":"Buy theme");
+
   btn.disabled=active;
   btn.onclick=()=>useOrBuyTheme(id);
-  card.append(preview,name,price,btn);list.appendChild(card);
+
+  card.append(preview,name,price,btn);
+  list.appendChild(card);
  });
 }
+
 function claimDaily(){
- const today=new Date().toLocaleDateString("en-CA");
+ const today=todayKey();
  if(lastDaily===today)return;
- coins+=20;lastDaily=today;
- saveCoins();localStorage.setItem("zakaaDaily",lastDaily);
- renderShop();updateHome();
+
+ coins+=20;
+ lastDaily=today;
+
+ saveCoins();
+ localStorage.setItem("zakaaDaily",lastDaily);
+
+ renderShop();
+ updateHome();
 }
+
 function useOrBuyTheme(id){
  const t=themes[id];
+
  if(!ownedThemes.includes(id)){
   if(coins<t.price){
-   alert(language==="ar"?"عملاتك غير كافية. العبي لتحصلي على المزيد!":"Not enough coins. Play to earn more!");
+   alert(language==="ar"?
+    "عملاتك غير كافية. العبي لتحصلي على المزيد!":
+    "Not enough coins. Play to earn more!");
    return;
   }
-  coins-=t.price;ownedThemes.push(id);
+
+  coins-=t.price;
+  ownedThemes.push(id);
   localStorage.setItem("zakaaOwnedThemes",JSON.stringify(ownedThemes));
   saveCoins();
  }
- currentTheme=id;localStorage.setItem("zakaaTheme",id);
- applyTheme();renderShop();updateHome();
+
+ currentTheme=id;
+ localStorage.setItem("zakaaTheme",id);
+
+ applyTheme();
+ renderShop();
+ updateHome();
 }
 
 /* الرئيسية واللغة */
 function updateHome(){
  const ar=language==="ar";
- $("welcome").innerText=ar?"أهلًا بك في عالم الذكاء!":"Welcome to the World of Intelligence!";
+
+ $("welcome").innerText=ar?"أهلًا بك في عالم الذكاء!":"Welcome to ZAKAA!";
  $("choose").innerText=ar?"اختاري مستوى التحدي وابدئي اللعب":"Choose your challenge and start playing";
  $("chooseLevel").innerText=ar?"اختاري المستوى":"Choose a Level";
+
  $("easyButton").innerText=ar?"🟢 سهل":"🟢 Easy";
  $("mediumButton").innerText=ar?"🟡 متوسط":"🟡 Medium";
  $("hardButton").innerText=ar?"🔴 صعب":"🔴 Hard";
+
  $("gamesLabel").innerText=ar?"مرات اللعب":"Games Played";
  $("bestLabel").innerText=ar?"أفضل نتيجة":"Best Score";
  $("totalLabel").innerText=ar?"مجموع النقاط":"Total Points";
  $("completedLabel").innerText=ar?"تحديات مكتملة":"Completed";
+
  $("coinLabel").innerText=ar?"عملة":"coins";
  $("recordsTitle").innerText=ar?"🏆 سجلاتك":"🏆 Your Records";
+
  $("easyRecord").innerText=ar?"السهل":"Easy";
  $("mediumRecord").innerText=ar?"المتوسط":"Medium";
  $("hardRecord").innerText=ar?"الصعب":"Hard";
+
  $("gamesCount").innerText=gamesPlayed;
  $("completedCount").innerText=completedGames;
  $("totalPoints").innerText=totalPoints;
  $("homeCoins").innerText=coins;
+
  $("bestEasy").innerText=bestScores.easy+" / 50";
  $("bestMedium").innerText=bestScores.medium+" / 50";
  $("bestHard").innerText=bestScores.hard+" / 50";
- $("overallBest").innerText=Math.max(bestScores.easy,bestScores.medium,bestScores.hard);
+
+ $("overallBest").innerText=Math.max(
+  bestScores.easy,bestScores.medium,bestScores.hard
+ );
+
  $("achievementButton").innerText=ar?"🏅 إنجازاتي":"🏅 My Achievements";
  $("shopButton").innerText=ar?"🛍️ متجر ZAKAA":"🛍️ ZAKAA Store";
- updateSoundButton();updateProfile();
+
+ updateSoundButton();
+ updateProfile();
 }
+
 function changeLanguage(){
  language=language==="ar"?"en":"ar";
+
  document.documentElement.lang=language;
+ document.documentElement.dir=language==="ar"?"rtl":"ltr";
  document.body.dir=language==="ar"?"rtl":"ltr";
+
  if(screen==="home")updateHome();
  else if(screen==="playing")showQuestion();
  else if(screen==="result")renderResult();
  else if(screen==="achievements")renderAchievements();
  else if(screen==="shop")renderShop();
+
  updateProfile();
 }
+
+/* تشغيل اللعبة */
 applyTheme();
 updateHome();
 </script>
