@@ -1,23 +1,10 @@
-
 {
   "name": "ZAKAA | ذكاء",
   "short_name": "ZAKAA",
+  "description": "لعبة ألغاز وذكاء عربية وإنجليزية لتنمية التفكير والتركيز.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#10152b",
-  "theme_color": "#6750e8",
-  "description": "لعبة ZAKAA العربية والإنجليزية للألغاز والذكاء",
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+  "theme_color": "#6750e8"
 }
