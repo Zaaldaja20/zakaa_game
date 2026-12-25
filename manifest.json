@@ -1,9 +1,12 @@
+
 {
   "name": "ZAKAA | ذكاء",
   "short_name": "ZAKAA",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#10152b",
   "theme_color": "#6750e8",
+  "description": "لعبة ZAKAA العربية والإنجليزية للألغاز والذكاء",
   "icons": []
 }
